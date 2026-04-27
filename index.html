@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Binance 多空比排行看板</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Binance USDT 永续 · 成交量前 100</p>
+          <h1>多空比排行看板</h1>
+          <p class="subtle">
+            汇集多空账户数比、大户账户数多空比、大户持仓量多空比。启动自动拉最新数据，之后每半小时刷新一次。
+          </p>
+        </div>
+        <div class="status-panel">
+          <span id="statusText" class="status-pill">等待数据</span>
+          <button id="refreshButton" type="button">立即刷新</button>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="排序和过滤">
+        <label>
+          排序指标
+          <select id="sortMetric">
+            <option value="global_ratio">多空账户数比</option>
+            <option value="top_account_ratio">大户账户数多空比</option>
+            <option value="top_position_ratio">大户持仓量多空比</option>
+          </select>
+        </label>
+        <label>
+          排序方向
+          <select id="sortDirection">
+            <option value="desc">从高到低</option>
+            <option value="asc">从低到高</option>
+          </select>
+        </label>
+        <label>
+          搜索币种
+          <input id="searchInput" type="search" placeholder="BTC / ETH / 1000PEPE" />
+        </label>
+      </section>
+
+      <section class="summary-grid" aria-label="数据摘要">
+        <article>
+          <span>有效币种</span>
+          <strong id="validCount">-</strong>
+        </article>
+        <article>
+          <span>当前最高</span>
+          <strong id="topSymbol">-</strong>
+        </article>
+        <article>
+          <span>当前最低</span>
+          <strong id="bottomSymbol">-</strong>
+        </article>
+        <article>
+          <span>最近更新</span>
+          <strong id="lastUpdated">-</strong>
+        </article>
+      </section>
+
+      <section class="table-section">
+        <div class="table-title">
+          <div>
+            <h2 id="tableTitle">排行明细</h2>
+            <p id="tableSubTitle">按选中的多空比指标排序，柱条长度按当前列表最大值缩放。</p>
+          </div>
+          <p id="nextUpdate" class="next-update">下次刷新：-</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>排行</th>
+                <th>成交量名次</th>
+                <th>币种</th>
+                <th class="metric-head" data-key="global_ratio">多空账户数比</th>
+                <th class="metric-head" data-key="top_account_ratio">大户账户数多空比</th>
+                <th class="metric-head" data-key="top_position_ratio">大户持仓量多空比</th>
+                <th>24h成交额</th>
+                <th>24h涨跌</th>
+                <th>数据时间</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="9" class="empty">正在获取最新数据...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
